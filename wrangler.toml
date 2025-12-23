@@ -1,0 +1,33 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "cf_ai_standup_manager"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Static assets for frontend
+[assets]
+directory = "public"
+
+# Workers AI binding for Llama 3.3
+[ai]
+binding = "AI"
+
+# Durable Object for standup room state management
+[[durable_objects.bindings]]
+name = "STANDUP_ROOM"
+class_name = "StandupRoom"
+
+# Workflow for standup coordination
+[[workflows]]
+name = "standup-workflow"
+binding = "STANDUP_WORKFLOW"
+class_name = "StandupWorkflow"
+
+# SQLite storage for Durable Object
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["StandupRoom"]
+
+# Cron trigger - runs at 9:00 AM UTC every weekday
+[triggers]
+crons = ["0 9 * * 1-5"]

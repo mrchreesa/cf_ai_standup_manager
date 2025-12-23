@@ -1,0 +1,28 @@
+{
+  "name": "cf_ai_standup_manager",
+  "version": "1.0.0",
+  "description": "AI-powered Async Daily Standup Manager using Cloudflare Workers, Durable Objects, Workflows, and Workers AI",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test-cron": "wrangler dev --test-scheduled",
+    "cf-typegen": "wrangler types"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "durable-objects",
+    "workflows",
+    "ai",
+    "standup",
+    "llama"
+  ],
+  "author": "mrchreesa",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^3.99.0"
+  }
+}
